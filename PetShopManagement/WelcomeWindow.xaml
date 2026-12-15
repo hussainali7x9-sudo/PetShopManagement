@@ -1,0 +1,88 @@
+﻿<Window x:Class="PetShopManagement.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PAW PARADISE — Welcome"
+        Height="760" Width="1180"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFEACF"
+        FontFamily="Segoe UI"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="OrangeBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#3A2A1E"/>
+            <Setter Property="Background" Value="#FD8B2A"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Padding" Value="28,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E67618"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="480"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT WELCOME CONTENT -->
+        <Border Grid.Column="0" Background="#74D5C6" CornerRadius="0,28,28,0" Padding="55">
+            <StackPanel VerticalAlignment="Center">
+                <Border Background="#FFEACF" CornerRadius="20" Padding="16,8" HorizontalAlignment="Left" Margin="0,0,0,20">
+                    <TextBlock Text="🐾 WELCOME TO" Foreground="#3A2A1E" FontSize="14" FontWeight="Bold"/>
+                </Border>
+
+                <TextBlock Text="PAW" Foreground="#2A2118" FontSize="68" FontWeight="Black" FontStyle="Italic"/>
+                <TextBlock Text="PARADISE" Foreground="#1E423D" FontSize="46" FontWeight="Bold" Margin="45,-18,0,18"/>
+
+                <TextBlock Text="Pet Shop Management System"
+                           Foreground="#1E423D" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Where every pet finds a happy home. Manage live inventory, stock, adoptions, sales records, interactive analytics, and smart AI assistance—all connected to SQL Server."
+                           Foreground="#234A44" FontSize="15" TextWrapping="Wrap" LineHeight="24" Margin="0,0,0,34" MaxWidth="520" HorizontalAlignment="Left"/>
+
+                <Button Content="Enter PAW PARADISE  →"
+                        Style="{StaticResource OrangeBtn}"
+                        HorizontalAlignment="Left"
+                        Click="btnContinue_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- RIGHT HERO PICTURE CARD -->
+        <Grid Grid.Column="1" Margin="35">
+            <Border CornerRadius="28" Background="#FFF7EB" BorderBrush="#F3DEC0" BorderThickness="2" Padding="18">
+                <Border.Effect>
+                    <DropShadowEffect Color="#C88A4A" BlurRadius="24" ShadowDepth="4" Opacity="0.14"/>
+                </Border.Effect>
+                <Grid>
+                    <Border CornerRadius="20" ClipToBounds="True" Background="#FFEACF">
+                        <Image Source="animal.jpg" Stretch="Uniform" Margin="10"/>
+                    </Border>
+
+                    <Border VerticalAlignment="Bottom" Background="#FFFDF9" CornerRadius="14" Padding="14,10" Margin="8">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="🐶 Dogs  •  🐱 Cats  •  🐰 Rabbits  •  🦜 Birds"
+                                       Foreground="#3A2A1E" FontSize="13" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

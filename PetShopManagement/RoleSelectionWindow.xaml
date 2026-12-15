@@ -1,0 +1,84 @@
+﻿<Window x:Class="PetShopManagement.RoleSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PAW PARADISE — Select Portal"
+        Height="680" Width="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFEACF"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="OrangeBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#3A2A1E"/>
+            <Setter Property="Background" Value="#FD8B2A"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MintBtn" TargetType="Button" BasedOn="{StaticResource OrangeBtn}">
+            <Setter Property="Background" Value="#74D5C6"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,26">
+            <TextBlock Text="🐾 PAW PARADISE" Foreground="#3A2A1E" FontSize="40" FontWeight="Black" HorizontalAlignment="Center"/>
+            <TextBlock Text="Where every pet finds a happy home • Choose your portal" Foreground="#8C6E53" FontSize="15" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="2" Margin="10,0">
+            <!-- ADMIN CARD -->
+            <Border Background="#FFF7EB" BorderBrush="#FD8B2A" BorderThickness="2.5" CornerRadius="24" Padding="24" Margin="15">
+                <StackPanel VerticalAlignment="Center">
+                    <Border Height="165" CornerRadius="16" ClipToBounds="True" Background="#74D5C6" Margin="0,0,0,18">
+                        <Grid>
+                            <Image Source="animal.jpg" Stretch="Uniform" Margin="8"/>
+                            <Border Background="#FFFDF9" CornerRadius="10" Padding="10,4" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <TextBlock Text="🛠️ Inventory • Stock • Sales • AI" Foreground="#3A2A1E" FontSize="11" FontWeight="Bold"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="🛠️ Admin Portal" Foreground="#3A2A1E" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Manage inventory, stock control, sales records, analytics charts &amp; AI database assistant. Requires staff security code."
+                               Foreground="#7D6B5D" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,18"/>
+                    <Button Content="Enter Admin Portal (Code Required)" Style="{StaticResource OrangeBtn}" Click="Admin_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- CUSTOMER CARD -->
+            <Border Background="#FFF7EB" BorderBrush="#74D5C6" BorderThickness="2.5" CornerRadius="24" Padding="24" Margin="15">
+                <StackPanel VerticalAlignment="Center">
+                    <Border Height="165" CornerRadius="16" ClipToBounds="True" Background="#FBD95A" Margin="0,0,0,18">
+                        <Grid>
+                            <Image Source="animal.jpg" Stretch="Uniform" Margin="8"/>
+                            <Border Background="#FFFDF9" CornerRadius="10" Padding="10,4" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <TextBlock Text="🐶 Dogs • 🐱 Cats • 🐰 Rabbits • 🦜 Birds" Foreground="#3A2A1E" FontSize="11" FontWeight="Bold"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="🏡 Customer Storefront" Foreground="#3A2A1E" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Browse adorable pets, filter by type or budget, add to cart &amp; complete adoption with live stock sync."
+                               Foreground="#7D6B5D" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,18"/>
+                    <Button Content="Enter Customer Shop" Style="{StaticResource MintBtn}" Click="Customer_Click"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</Window>

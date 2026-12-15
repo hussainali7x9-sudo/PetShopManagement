@@ -1,0 +1,58 @@
+﻿<Window x:Class="PetShopManagement.AdminLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PAW PARADISE — Admin Verification"
+        Height="440" Width="490"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFEACF"
+        FontFamily="Segoe UI"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="OrangeBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#3A2A1E"/>
+            <Setter Property="Background" Value="#FD8B2A"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CreamBtn" TargetType="Button" BasedOn="{StaticResource OrangeBtn}">
+            <Setter Property="Background" Value="#F3DEC0"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="32">
+        <Border Background="#FFF7EB" BorderBrush="#FD8B2A" BorderThickness="2"
+                CornerRadius="20" Padding="28">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="🔒 ADMIN ACCESS" Foreground="#E67618" FontSize="22" FontWeight="Black" HorizontalAlignment="Center"/>
+                <TextBlock Text="Enter staff security code to open dashboard" Foreground="#8C6E53" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,18"/>
+
+                <TextBlock Text="Security Code (default: PAW2026)" Foreground="#8C6E53" FontSize="11" FontWeight="Bold"/>
+                <PasswordBox x:Name="pwdAdminCode" Height="38" Margin="0,6,0,8" FontSize="16"
+                             Padding="10,6" Background="#FFFDF9" Foreground="#3A2A1E"
+                             BorderBrush="#EAD2B1" BorderThickness="1.2"
+                             KeyDown="pwdAdminCode_KeyDown"/>
+
+                <TextBlock x:Name="lblError" Text="" Foreground="#C0392B" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                <Button Content="Unlock Admin Portal" Style="{StaticResource OrangeBtn}" Click="btnUnlock_Click"/>
+                <Button Content="Back to Role Selection" Style="{StaticResource CreamBtn}" Margin="0,8,0,0" Click="btnBack_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
